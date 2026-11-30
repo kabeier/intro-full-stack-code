@@ -1,11 +1,13 @@
-FROM node:18
+FROM node:24 AS build
 
 WORKDIR /app
 
-COPY . .
-
+COPY package*json ./
 RUN npm install
 
-EXPOSE 5173
+COPY . .
+RUN npm run build
 
-CMD ["npm", "run", "dev"]
+FROM nginx:alpine
+
+COPY --from=build /app/dist /usr/share/nginx/html
