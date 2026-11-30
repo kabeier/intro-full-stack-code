@@ -56,3 +56,12 @@ export const getTasks = async() => {
     alert(response.data)
     return []
 }
+
+export const createTask = async(taskObj) => {
+    let response = await api.post("tasks/", taskObj)
+    if (response.status === 201){
+        return response.data
+    }
+    alert(response.data)
+    return null
+}
