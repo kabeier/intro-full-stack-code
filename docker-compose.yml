@@ -1,25 +1,26 @@
 services:
   db:
-    build: ./db
+    image: postgres:15
+    container_name: postgres-container
+    environment:
+      POSTGRES_DB: task_db
+      POSTGRES_USER: cp_user
+      POSTGRES_PASSWORD: password
     ports:
       - "5433:5432"
     volumes:
       - task_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cp_user -d task_db"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
 
   backend:
     build: ./server
+    container_name: django-container
+    command: sh -c "gunicorn task_api.wsgi --bind 0.0.0.0:8000 --reload"
     ports:
       - "8000:8000"
     volumes:
       - ./server:/app
     depends_on:
-      db:
-        condition: service_healthy
+      - db
 
 volumes:
   task_data:
