@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useOutletContext } from "react-router-dom";
+import { useOutletContext, useLoaderData } from "react-router-dom";
 import Stack from 'react-bootstrap/Stack';
 import TaskDisplay from "../components/TaskDisplay";
 import TaskForm from "../components/TaskForm";
@@ -7,7 +7,7 @@ import { userLogOut } from "../utilities";
 
 const HomePage = () => {
     const {user, setUser} = useOutletContext()
-    const [tasks, setTasks] = useState([{id:1, title:"Code some more"}])
+    const [tasks, setTasks] = useState(useLoaderData())
 
     const addTask = (task) => {
         setTasks([...tasks, task])

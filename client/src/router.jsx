@@ -2,7 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import AuthPage from "./pages/AuthPage"
 import HomePage from "./pages/HomePage"
 import App from "./App"
-import { userConfirmation } from "./utilities"
+import { userConfirmation, getTasks } from "./utilities"
 
 const router = createBrowserRouter([
     {
@@ -16,7 +16,8 @@ const router = createBrowserRouter([
             },
             {
                 path:"home",
-                element: <HomePage />
+                element: <HomePage />,
+                loader: getTasks
             }
         ]
     }

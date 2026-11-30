@@ -46,3 +46,13 @@ export const userLogOut = async () => {
   alert("Something went wrong and logout failed");
   return null
 };
+
+export const getTasks = async() => {
+    let response = await api.get("tasks/")
+    if (response.status === 200){
+        let tasks = response.data
+        return tasks
+    }
+    alert(response.data)
+    return []
+}
