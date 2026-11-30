@@ -65,3 +65,12 @@ export const createTask = async(taskObj) => {
     alert(response.data)
     return null
 }
+
+export const updateTask = async(taskObj) => {
+    let response = await api.put(`tasks/${taskObj.id}/`, taskObj)
+    if (response.status === 200){
+        return response.data
+    }
+    alert(response.data)
+    return null
+}
