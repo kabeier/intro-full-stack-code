@@ -35,3 +35,14 @@ export const userConfirmation = async () => {
   }
   return null;
 };
+
+export const userLogOut = async () => {
+  let response = await api.post("users/logout/");
+  if (response.status === 200) {
+    localStorage.removeItem("token");
+    delete api.defaults.headers.common["Authorization"];
+    return null;
+  }
+  alert("Something went wrong and logout failed");
+  return null
+};

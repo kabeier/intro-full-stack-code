@@ -3,6 +3,7 @@ import { useOutletContext } from "react-router-dom";
 import Stack from 'react-bootstrap/Stack';
 import TaskDisplay from "../components/TaskDisplay";
 import TaskForm from "../components/TaskForm";
+import { userLogOut } from "../utilities";
 
 const HomePage = () => {
     const {user, setUser} = useOutletContext()
@@ -26,7 +27,7 @@ const HomePage = () => {
 
     return (
         <>
-            <h1>Welcome {user && user}: Here are your Tasks <button onClick={()=>setUser(null)}>Log Out</button></h1>
+            <h1>Welcome {user && user}: Here are your Tasks <button onClick={async()=>setUser(await userLogOut())}>Log Out</button></h1>
             
             <Stack gap={3}>
                 <TaskForm addTask={addTask}/>
