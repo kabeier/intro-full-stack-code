@@ -1,17 +1,17 @@
 services:
   db:
+    env_file:
+      - ./server/.env
     image: postgres:15
     container_name: postgres-container
-    environment:
-      POSTGRES_DB: task_db
-      POSTGRES_USER: cp_user
-      POSTGRES_PASSWORD: password
     ports:
       - "5433:5432"
     volumes:
       - task_data:/var/lib/postgresql/data
 
   backend:
+    env_file:
+      - ./server/.env
     build: ./server
     container_name: django-container
     command: sh -c "gunicorn task_api.wsgi --bind 0.0.0.0:8000 --reload"
