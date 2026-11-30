@@ -9,8 +9,8 @@ from rest_framework import status as s
 
 # Create your views here.
 class CreateUser(APIView):
-    authentication_classes = [TokenAuthentication]
-    permission_classes = [IsAuthenticated]
+    authentication_classes = []
+    permission_classes = []
 
     def post(self, request):
         data = request.data

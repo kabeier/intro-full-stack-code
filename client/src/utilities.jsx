@@ -1,0 +1,24 @@
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: "/api/v1/", 
+  // axios throws on any 4xx/5xx by default, which skips our status checks below.
+  // Returning true here means "never throw": every function checks response.status itself.
+  validateStatus: () => true,
+});
+
+export const userAuth = async (email, password, create) => {
+  let response = await api.post(create ? "users/create/" : "users/login/", {
+    email: email,
+    password: password,
+  });
+  if (response.status === 201 || response.status === 200) {
+    let { email, token } = response.data;
+    // Store the token securely (e.g., in localStorage or HttpOnly cookies)
+    localStorage.setItem("token", token);
+    api.defaults.headers.common["Authorization"] = `Token ${token}`;
+    return email;
+  }
+  alert(response.data);
+  return null;
+};
