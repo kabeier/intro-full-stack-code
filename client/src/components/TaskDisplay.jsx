@@ -4,7 +4,7 @@ import Button from 'react-bootstrap/Button';
 import { useState } from 'react';
 // utilities.jsx calls it updateTask, but that name is taken by the prop below,
 // so we import it under the name the handler uses: editTask.
-import { updateTask as editTask } from '../utilities';
+import { updateTask as editTask, deleteTask } from '../utilities';
 
 const TaskDisplay = ({task, rmTask, updateTask}) => {
     
@@ -21,6 +21,13 @@ const TaskDisplay = ({task, rmTask, updateTask}) => {
             updateTask(editedTask)
         }
         setEdit(!edit)
+    }
+
+    const deleteTaskHandle = async() => {
+        let taskDeleted = await deleteTask(task.id)
+        if (taskDeleted){
+            rmTask(task)
+        }
     }
 
     return (
@@ -48,7 +55,7 @@ const TaskDisplay = ({task, rmTask, updateTask}) => {
                 </div>
                 <div className="vr" />
                 <div className="p-2">
-                    <Button variant='danger' onClick={()=>rmTask(task)}>
+                    <Button variant='danger' onClick={deleteTaskHandle}>
                         Delete
                     </Button>
                 </div>

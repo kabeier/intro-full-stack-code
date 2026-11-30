@@ -74,3 +74,9 @@ export const updateTask = async(taskObj) => {
     alert(response.data)
     return null
 }
+
+export const deleteTask = async(taskId) => {
+    let response = await api.delete(`tasks/${taskId}/`)
+    alert(response.data)
+    return response.status === 200
+}
