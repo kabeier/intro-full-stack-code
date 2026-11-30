@@ -22,3 +22,16 @@ export const userAuth = async (email, password, create) => {
   alert(response.data);
   return null;
 };
+
+export const userConfirmation = async () => {
+  let token = localStorage.getItem("token");
+  if (token) {
+    api.defaults.headers.common["Authorization"] = `Token ${token}`;
+    let response = await api.get("users/");
+    if (response.status === 200) {
+      return response.data.email;
+    }
+    return null
+  }
+  return null;
+};
